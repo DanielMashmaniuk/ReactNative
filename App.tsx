@@ -11,6 +11,9 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import LittleLemonHeader from './components/LittleLemonHeader';
+import Footer from './components/Footer.js';
+import WelcomeScreen from './components/WelcomeScreen';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -27,19 +30,16 @@ function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <View
+          style={{
+            flex: 1,
+            backgroundColor: '#495E57',
+          }}>
+          <LittleLemonHeader />
+          <WelcomeScreen />
+          <Footer/>
+        </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
